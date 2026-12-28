@@ -113,7 +113,9 @@ describe("ExperienceSkills", () => {
         );
         cy.get('ul[aria-label="Skills used"]')
             .parent()
-            .should("have.css", "justify-content", "flex-end");
+            .invoke("css", "justify-content")
+            // Chromium 158+ serializes flex-end as its alias flow-end.
+            .should("be.oneOf", ["flex-end", "flow-end"]);
     });
 
     it("announces the skills as a list to screen readers", () => {
