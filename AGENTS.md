@@ -280,7 +280,7 @@ Current global providers (in order of nesting):
 
 - `ThemeProvider` (next-themes) — light/dark class strategy
 - `React.StrictMode` — activates extra development-mode checks; no effect in production
-- `LazyMotion features={domAnimation} strict` + `MotionConfig reducedMotion="user"` (motion/react) — use the lazy `m.*` components, never `motion.*`
+- `MotionProvider` ([`components/MotionProvider.tsx`](./components/MotionProvider.tsx)) — `LazyMotion features={domAnimation} strict` + `MotionConfig reducedMotion="user"`; use the lazy `m.*` components, never `motion.*`. Import `motion/react` only from `"use client"` files: from a Server Component it ships the whole library to the browser
 - `TooltipProvider` (@base-ui/react) — shared tooltip context
 
 When adding a new library that requires a root provider, add it to `app/layout.tsx` inside the existing provider tree, at the appropriate nesting level.

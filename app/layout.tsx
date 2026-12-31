@@ -20,6 +20,7 @@ import React from "react";
 import type { WebSite, WithContext } from "schema-dts";
 
 import Layout, { RouterBreadcrumbs } from "@/components/layout";
+import MotionProvider from "@/components/MotionProvider";
 import { codeFont, defaultFont } from "@/components/theme";
 import WebVitals from "@/components/WebVitals";
 import Experiences from "@/constants/experience";
@@ -38,7 +39,6 @@ import {
     type BlogArticleGroup,
     getBlogArticleGroups,
 } from "@/utils/server/blog-articles";
-import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 
 import profilePhotoImage from "@/assets/profile-photo.webp";
 import { createCspValues } from "@/utils/common/csp";
@@ -254,18 +254,16 @@ const RootLayout = async ({
                 >
                     <React.StrictMode>
                         <WebVitals />
-                        <LazyMotion features={domAnimation} strict>
-                            <MotionConfig reducedMotion="user">
-                                <TooltipProvider>
-                                    <Layout topLevelRoutes={routes}>
-                                        <RouterBreadcrumbs
-                                            topLevelRoutes={routes}
-                                        />
-                                        {children}
-                                    </Layout>
-                                </TooltipProvider>
-                            </MotionConfig>
-                        </LazyMotion>
+                        <MotionProvider>
+                            <TooltipProvider>
+                                <Layout topLevelRoutes={routes}>
+                                    <RouterBreadcrumbs
+                                        topLevelRoutes={routes}
+                                    />
+                                    {children}
+                                </Layout>
+                            </TooltipProvider>
+                        </MotionProvider>
                     </React.StrictMode>
                 </ThemeProvider>
             </body>
