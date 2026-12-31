@@ -79,7 +79,10 @@ describe("StaggerReveal", () => {
 
         cy.contains("Below the fold")
             .parents("li")
-            .should("have.css", "opacity", "0");
+            .invoke("css", "opacity")
+            // Motion mounts opacity: 0 as 0.001.
+            .then(Number)
+            .should("be.closeTo", 0, 0.01);
         cy.scrollTo("bottom");
         cy.contains("Below the fold")
             .parents("li")
