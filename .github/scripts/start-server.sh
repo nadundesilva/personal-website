@@ -73,6 +73,10 @@ generate_caddyfile() {
         echo "}"
         echo ""
         echo "nadundesilva.com:443 {"
+        # Some GitHub runners have a proxy listening on 127.0.0.2:443, which makes
+        # binding port 443 on all addresses fail:
+        # https://github.com/actions/runner-images/issues/15496
+        echo "    bind 127.0.0.1"
         echo "    tls /etc/caddy/server.crt /etc/caddy/server.key"
         echo "    root * /srv"
         echo "    try_files {path} {path}.html {path}/index.html"
