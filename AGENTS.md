@@ -356,6 +356,10 @@ Only packages declared in `package.json` can be imported (no npm-style hoisting)
 
 [`app/layout.tsx`](./app/layout.tsx) adds `'unsafe-eval'` to `script-src` only when `NODE_ENV === "development"` or `BUILD_TYPE === "test"`. Do not rely on `eval` in production code.
 
+### Zaraz's "Auto-inject script" option must stay off in Cloudflare
+
+Auto-inject rewrites the CSP `<meta>` tag and corrupts it: React escapes the quotes as `&#x27;`, and Zaraz splits directives at those semicolons. Scripts, styles, fonts and images are then all blocked. [`app/layout.tsx`](./app/layout.tsx) loads `/cdn-cgi/zaraz/i.js` itself instead, in production builds only.
+
 ### Production HTTP security headers live in `public/_headers`
 
 HTTP security headers (`Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`) are served via [`public/_headers`](./public/_headers) — Cloudflare Pages reads this file automatically. The CSP is set separately via `<meta httpEquiv="Content-Security-Policy">` in [`app/layout.tsx`](./app/layout.tsx) so it can include the conditional `'unsafe-eval'` for dev/test builds.

@@ -29,6 +29,15 @@ beforeEach(() => {
     resetConsoleGuard();
 });
 
+// On the live site, test visits would otherwise be sent to analytics, and the
+// real Zaraz script logs an error when a spec has already stubbed window.zaraz.
+beforeEach(() => {
+    cy.intercept("/cdn-cgi/zaraz/**", {
+        headers: { "Content-Type": "text/javascript" },
+        body: "",
+    });
+});
+
 afterEach(() => {
     assertNoResidualConsoleErrors();
 });

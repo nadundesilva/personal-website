@@ -236,6 +236,19 @@ const RootLayout = async ({
                     href="https://static.cloudflareinsights.com"
                 />
 
+                {/* Loaded here because Zaraz's auto-inject option rewrites the CSP meta
+                    tag and corrupts it: React escapes the quotes as &#x27; and Zaraz
+                    splits directives at those semicolons. Cloudflare serves this path
+                    only on the deployed site. */}
+                {process.env.NODE_ENV === "production" &&
+                    process.env.BUILD_TYPE !== "test" && (
+                        <script
+                            async
+                            src="/cdn-cgi/zaraz/i.js"
+                            referrerPolicy="origin"
+                        />
+                    )}
+
                 {Object.values(Profiles).flatMap((profile) =>
                     [profile.url, ...profile.urlAliases].map((href) => (
                         <link key={href} rel="me" href={href} />

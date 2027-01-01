@@ -85,6 +85,10 @@ generate_caddyfile() {
         # Cloudflare CDN handles long-lived cache headers in production; add them
         # here so Lighthouse's cache-insight rule passes against the local Caddy server.
         echo "    header /_next/static/* Cache-Control \"public, max-age=31536000, immutable\""
+        # Cloudflare serves the Zaraz script in production; answer with an empty one
+        # here so Lighthouse's errors-in-console rule does not fail on a 404.
+        echo "    header /cdn-cgi/zaraz/i.js Content-Type \"text/javascript\""
+        echo "    respond /cdn-cgi/zaraz/i.js 200"
     } >"${CADDYFILE}"
 
     local headers_file="${WEBSITE_BUILD_DIR}/_headers"
